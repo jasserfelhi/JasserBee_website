@@ -1,0 +1,17 @@
+# Dépendances
+node_modules/
+
+# Build (généré par GitHub Actions / Cloudflare Pages)
+dist/
+
+# Variables locales
+.env
+.env.*
+!.env.example
+*.local
+
+# Système / éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

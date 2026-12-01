@@ -20,7 +20,6 @@ const requiredFiles = [
   'src/data/categories.js',
   'src/data/gallery.js',
   'src/data/blog.js',
-  'public/CNAME',
   'public/_redirects',
   'public/_headers',
   'public/robots.txt',

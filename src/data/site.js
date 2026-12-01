@@ -2,11 +2,16 @@
  * Informations centrales du site.
  * Tout est statique : ce fichier est le seul endroit à modifier pour
  * les coordonnées, le numéro WhatsApp et les réseaux sociaux.
+ *
+ * L'URL publique peut être remplacée au build (GitHub Pages, préproduction) :
+ * VITE_SITE_URL=https://exemple.github.io/mon-repo npm run build
  */
+const siteUrl = (import.meta.env.VITE_SITE_URL || 'https://jasserbeee.tn').replace(/\/+$/, '')
+
 export const site = {
   name: 'JasserBee',
-  domain: 'jasserbeee.tn',
-  url: 'https://jasserbeee.tn',
+  domain: siteUrl.replace(/^https?:\/\//, ''),
+  url: siteUrl,
   founder: 'Jasser Felhi',
   logo: '/images/brand/jasserbee-logo.jpg',
   founderPhoto: '/images/brand/jasser-felhi.jpg',
