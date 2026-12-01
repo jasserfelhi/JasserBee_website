@@ -33,41 +33,6 @@ jobs:
       - name: Vérifier le projet
         run: npm run check
 
-      # GitHub Pages peut rester configuré sur « Deploy from a branch ».
-      # On bascule la source sur GitHub Actions (build_type=workflow) pour que
-      # l'artefact produit par ce workflow soit publié.
-      - name: Utiliser GitHub Actions comme source Pages
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-        run: |
-          set -euo pipefail
-          api="https://api.github.com/repos/${REPO}/pages"
-          headers=(
-            -H "Authorization: Bearer ${GH_TOKEN}"
-            -H "Accept: application/vnd.github+json"
-            -H "X-GitHub-Api-Version: 2022-11-28"
-          )
-          code=$(curl -sS -o pages.json -w "%{http_code}" "${headers[@]}" "$api")
-          if [ "$code" = "404" ]; then
-            echo "Pages n'est pas activé : activation avec build_type=workflow."
-            curl -sS -f -X POST "${headers[@]}" \
-              -d '{"build_type":"workflow"}' "$api" > /dev/null
-          elif [ "$code" = "200" ]; then
-            build_type=$(node -p "JSON.parse(require('fs').readFileSync('pages.json','utf8')).build_type || ''")
-            if [ "$build_type" != "workflow" ]; then
-              echo "Bascule de la source Pages vers GitHub Actions."
-              curl -sS -f -X PUT "${headers[@]}" \
-                -d '{"build_type":"workflow"}' "$api" > /dev/null
-            else
-              echo "Pages utilise déjà GitHub Actions."
-            fi
-          else
-            echo "Lecture de la configuration Pages impossible (HTTP $code)."
-            cat pages.json || true
-            exit 1
-          fi
-
       # URL du site : sous-dossier du dépôt par défaut, ou domaine personnalisé.
       # Pour activer jasserbeee.tn : Settings → Secrets and variables → Actions
       # → Variables → New repository variable : PAGES_CUSTOM_DOMAIN = jasserbeee.tn

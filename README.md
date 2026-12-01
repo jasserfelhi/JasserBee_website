@@ -180,18 +180,18 @@ pas de certifications ou d’analyses inventées, pas de numéro de téléphone 
 Le dépôt contient `.github/workflows/deploy.yml`. À chaque push sur `main` :
 
 1. `npm ci` puis `npm run check` ;
-2. le workflow bascule la source Pages sur **GitHub Actions** si nécessaire ;
-3. le site est construit avec la bonne base (`/JasserBee_website/` par défaut) ;
-4. `dist/` est publié sur GitHub Pages.
+2. le site est construit avec la bonne base (`/JasserBee_website/` par défaut) ;
+3. `dist/` est publié sur GitHub Pages.
 
 URL actuelle : **https://jasserfelhi.github.io/JasserBee_website/**
 
 Le workflow calcule automatiquement `VITE_BASE`, `VITE_SITE_URL`, le `404.html`
 et le manifeste PWA. Aucune commande manuelle n’est nécessaire.
 
-> Si le premier run échoue à l’étape « Utiliser GitHub Actions comme source Pages »
-> (permissions restreintes), ouvrir **Settings → Pages → Build and deployment →
-> Source : GitHub Actions**, puis relancer le workflow.
+> La source Pages doit être réglée sur **GitHub Actions** :
+> **Settings → Pages → Build and deployment → Source : GitHub Actions**.
+> C’est déjà le cas pour ce dépôt. Si le dépôt est dupliqué, refaire ce réglage
+> une fois, puis relancer le workflow.
 
 #### Domaine personnalisé `jasserbeee.tn`
 
