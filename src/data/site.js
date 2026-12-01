@@ -27,7 +27,7 @@ export const site = {
    * Tant que ce champ est vide, les boutons ouvrent WhatsApp avec le message
    * prêt, et vous choisissez vous-même le contact (aucun numéro inventé).
    */
-  whatsappNumber: '',
+  whatsappNumber: '+216 94 805 721',
 
   socials: [
     {
