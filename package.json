@@ -1,0 +1,22 @@
+{
+  "name": "jasserbee-website",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Site officiel de JasserBee — miel naturel tunisien, de la ruche au consommateur.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/postbuild.mjs",
+    "preview": "vite preview",
+    "check": "node scripts/check-project.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.8"
+  }
+}
